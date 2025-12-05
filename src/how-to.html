@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>How to Use EMI Calculator</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">EMI Calculator</a>
+      <button id="hamburgerBtn" class="hamburger" aria-label="Toggle menu">☰</button>
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="../index.html" id="nav-home">Home</a>
+        <div class="nav-dropdown">
+          <a href="../index.html" id="nav-calculator" class="nav-toggle">Calculator ▾</a>
+          <div class="dropdown-menu" id="calculatorDropdown" aria-hidden="true">
+            <button class="dropdown-item" data-loan="home">Home Loan</button>
+            <button class="dropdown-item" data-loan="personal">Personal Loan</button>
+            <button class="dropdown-item" data-loan="car">Car Loan</button>
+          </div>
+        </div>
+        <a href="how-to.html">How to Use</a>
+        <a href="articles/index.html">Articles</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>How to Use the EMI Calculator</h1>
+    
+    <section class="help-section">
+      <h2>What is EMI?</h2>
+      <p>
+        <strong>EMI (Equated Monthly Installment)</strong> is a fixed amount of money paid by a borrower to a lender at a specified date each calendar month. It is used to pay off either a loan or an investment over a fixed time period.
+      </p>
+      <p>
+        The EMI amount remains constant throughout the loan tenure, making it easier to budget and plan your finances. Each EMI consists of two components:
+      </p>
+      <ul>
+        <li><strong>Principal:</strong> The portion of your EMI that goes toward reducing the actual loan amount.</li>
+        <li><strong>Interest:</strong> The cost of borrowing, calculated as a percentage of the outstanding loan balance.</li>
+      </ul>
+    </section>
+
+    <section class="help-section">
+      <h2>Understanding Interest Rate</h2>
+      <p>
+        The <strong>interest rate</strong> (also called the annual percentage rate or APR) is the percentage of the principal amount that the lender charges you annually for borrowing money.
+      </p>
+      <ul>
+        <li><strong>Higher interest rates</strong> mean you pay more money over the loan tenure.</li>
+        <li><strong>Lower interest rates</strong> reduce your total interest burden.</li>
+        <li>Interest rates vary based on:
+          <ul>
+            <li>Loan type (Home, Personal, Car)</li>
+            <li>Credit score and creditworthiness</li>
+            <li>Current market conditions</li>
+            <li>Loan tenure (duration)</li>
+          </ul>
+        </li>
+      </ul>
+      <p><strong>Example:</strong> A loan of ₹10,00,000 at 8% annual interest for 20 years will have a different total interest cost than the same loan at 9% interest.</p>
+    </section>
+
+    <section class="help-section">
+      <h2>What is Amortization?</h2>
+      <p>
+        <strong>Amortization</strong> is the process of paying off a loan through regular installments over time. An amortization schedule is a table that shows:
+      </p>
+      <ul>
+        <li><strong>Month/Date:</strong> The payment period and date of each EMI.</li>
+        <li><strong>EMI Amount:</strong> The fixed monthly payment amount.</li>
+        <li><strong>Principal Paid:</strong> How much of the EMI goes toward reducing the principal.</li>
+        <li><strong>Interest Paid:</strong> How much of the EMI goes toward interest.</li>
+        <li><strong>Remaining Balance:</strong> The outstanding loan amount after the EMI payment.</li>
+      </ul>
+      <p>
+        <strong>Key insight:</strong> Early payments consist of more interest and less principal. As you pay down the loan, this ratio shifts — later payments have more principal and less interest.
+      </p>
+    </section>
+
+    <section class="help-section">
+      <h2>How to Use This Calculator</h2>
+      <ol>
+        <li>
+          <strong>Select Loan Type:</strong> Choose from Home Loan, Personal Loan, or Car Loan from the header dropdown or the calculator tabs. Each has preset default values based on market rates.
+        </li>
+        <li>
+          <strong>Enter Loan Amount:</strong> Use the text box or slider to input the principal loan amount in rupees.
+        </li>
+        <li>
+          <strong>Enter Annual Interest Rate:</strong> Input the annual interest rate as a percentage. You can adjust it based on your lender's offer or current market rates.
+        </li>
+        <li>
+          <strong>Enter Loan Tenure:</strong> Specify the duration in years or months. The calculator supports durations from 1 month to 40 years.
+        </li>
+        <li>
+          <strong>Select Start Date:</strong> Choose the date your loan begins. The amortization table will calculate EMI dates based on this date.
+        </li>
+        <li>
+          <strong>Click Calculate:</strong> The calculator will instantly compute:
+          <ul>
+            <li>Monthly EMI amount</li>
+            <li>Total amount you'll pay over the tenure</li>
+            <li>Total interest cost</li>
+          </ul>
+        </li>
+        <li>
+          <strong>View Results:</strong>
+          <ul>
+            <li><strong>Result Cards:</strong> Show monthly EMI, total payment, and total interest at a glance.</li>
+            <li><strong>Summary Pie Chart:</strong> Visually shows the split between principal and interest over the entire loan.</li>
+            <li><strong>Amortization Chart:</strong> A stacked bar chart showing the EMI breakdown (principal + interest) for each month/date. You can zoom and pan to explore different periods.</li>
+            <li><strong>Amortization Table:</strong> Detailed month-by-month breakdown with dates, amounts, and remaining balance.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Export & Share:</strong>
+          <ul>
+            <li><strong>Download PDF:</strong> Save the amortization schedule as a PDF document.</li>
+            <li><strong>Download CSV:</strong> Export the table data to a spreadsheet (Excel, Google Sheets, etc.).</li>
+            <li><strong>Share Link:</strong> Generate a shareable URL with your current inputs. Others can open the link to see the same calculator state.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="help-section">
+      <h2>EMI Calculation Formula</h2>
+      <p>The EMI is calculated using the following formula:</p>
+      <div class="formula-box">
+        <code>EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)</code>
+      </div>
+      <p>Where:</p>
+      <ul>
+        <li><strong>P</strong> = Principal loan amount</li>
+        <li><strong>r</strong> = Monthly interest rate (annual rate ÷ 12 ÷ 100)</li>
+        <li><strong>n</strong> = Number of monthly installments (tenure in years × 12)</li>
+      </ul>
+      <p><strong>Example:</strong> For a ₹10,00,000 loan at 8% annual interest for 20 years:</p>
+      <ul>
+        <li>P = 10,00,000</li>
+        <li>r = 8 ÷ 12 ÷ 100 = 0.00667</li>
+        <li>n = 20 × 12 = 240 months</li>
+        <li>EMI ≈ ₹9,607</li>
+      </ul>
+    </section>
+
+    <section class="help-section">
+      <h2>Tips for Using the Calculator</h2>
+      <ul>
+        <li><strong>Compare loan options:</strong> Adjust interest rate and tenure to see how they affect your EMI and total interest cost.</li>
+        <li><strong>Plan finances:</strong> Use the amortization table to understand when your principal and interest portions shift.</li>
+        <li><strong>Make informed decisions:</strong> Compare different loan offers by calculating their EMI before committing.</li>
+        <li><strong>Early repayment planning:</strong> Understand your amortization schedule to plan for early loan payoff if desired.</li>
+        <li><strong>Share with advisors:</strong> Generate a shareable link to discuss loan details with financial advisors or family.</li>
+      </ul>
+    </section>
+
+    <section class="help-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Q: What's the difference between Home, Personal, and Car Loans?</h3>
+        <p>
+          <strong>Home Loans</strong> typically have lower interest rates (7-9%) and longer tenures (15-30 years) because they are secured by the property.
+          <strong>Personal Loans</strong> have higher rates (10-15%) and shorter tenures (2-7 years) as they are unsecured.
+          <strong>Car Loans</strong> fall in between (7-12%) with tenures of 3-7 years and are secured by the vehicle.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Q: Can I change the start date after calculation?</h3>
+        <p>Yes, changing the start date will recalculate the EMI dates in the amortization table while keeping the EMI amount the same. It doesn't affect your payment amount, only when the payments occur.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Q: How does the amortization chart work?</h3>
+        <p>Each bar represents one month's EMI, split into principal (blue) and interest (red). You can zoom in/out with your mouse wheel and pan by dragging (on touch devices, pinch-to-zoom is enabled). This helps you visualize how your payments are distributed across the loan tenure.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Q: What if I want to pay off the loan early?</h3>
+        <p>The calculator shows your standard amortization. In practice, early repayment may reduce interest, but terms vary by lender. Consult your lender for exact early repayment calculations.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">© <span id="year"></span> EMI Calculator</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <span>·</span>
+        <a href="terms.html">Terms</a>
+        <span>·</span>
+        <a href="how-to.html">How to Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

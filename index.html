@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EMI Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+    <a class="logo" href="index.html">EMI Calculator</a>
+    <button id="hamburgerBtn" class="hamburger" aria-label="Toggle menu">☰</button>
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" id="nav-home">Home</a>
+        <div class="nav-dropdown">
+          <a href="#calculator" id="nav-calculator" class="nav-toggle">Calculator ▾</a>
+          <div class="dropdown-menu" id="calculatorDropdown" aria-hidden="true">
+            <button class="dropdown-item" data-loan="home">Home Loan</button>
+            <button class="dropdown-item" data-loan="personal">Personal Loan</button>
+            <button class="dropdown-item" data-loan="car">Car Loan</button>
+          </div>
+        </div>
+        <a href="src/how-to.html">How to Use</a>
+        <a href="src/articles/index.html">Articles</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>EMI Calculator</h1>
+
+    <section class="calculator" id="calculator">
+      <div class="loan-tabs">
+        <button class="tab-btn active" data-loan="home">Home Loan</button>
+        <button class="tab-btn" data-loan="personal">Personal Loan</button>
+        <button class="tab-btn" data-loan="car">Car Loan</button>
+      </div>
+      <div class="input-grid">
+        <label>
+          Loan Amount
+          <div class="input-with-slider">
+            <input id="loanAmount" type="number" min="0" step="1000" value="500000">
+            <input id="loanSlider" type="range" min="0" max="10000000" step="10000" value="500000">
+          </div>
+        </label>
+
+        <label>
+          Annual Interest Rate (%)
+          <div class="input-with-slider">
+            <input id="interestRate" type="number" min="0" step="0.01" value="7.5">
+            <input id="interestSlider" type="range" min="0" max="30" step="0.1" value="7.5">
+          </div>
+        </label>
+
+        <label>
+          Tenure
+          <div class="tenure-row">
+            <div class="input-with-slider">
+              <input id="tenure" type="number" min="1" step="1" value="20">
+              <input id="tenureSlider" type="range" min="1" max="40" step="1" value="20">
+            </div>
+            <select id="tenureUnit">
+              <option value="years">Years</option>
+              <option value="months">Months</option>
+            </select>
+          </div>
+        </label>
+
+        <label>
+          Start Date
+          <input id="startDate" type="date">
+        </label>
+
+        <div class="buttons">
+          <button id="calculateBtn">Calculate EMI</button>
+          <button id="resetBtn" class="muted">Reset</button>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="result-card">
+          <div class="label">Monthly EMI</div>
+          <div id="emiResult" class="value">₹ 0</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Total Payment</div>
+          <div id="totalPayment" class="value">₹ 0</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Total Interest</div>
+          <div id="totalInterest" class="value">₹ 0</div>
+        </div>
+      </div>
+      
+
+      <!-- Share modal -->
+      <div id="shareModal" class="modal" aria-hidden="true">
+        <div class="modal-overlay" id="shareModalOverlay"></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+          <button class="modal-close" id="shareModalClose" aria-label="Close">✕</button>
+          <h3 id="shareModalTitle">Shareable Link</h3>
+          <p class="muted">Copy or open the current calculator state in a new tab.</p>
+          <div class="share-input-row">
+            <input id="shareUrlInput" type="text" readonly>
+            <button id="copyShareBtn" class="action-btn">Copy</button>
+          </div>
+          <div class="share-actions">
+            <button id="openShareBtn" class="action-btn">Open Link</button>
+          </div>
+        </div>
+      </div>
+      <div class="summary-chart">
+        <canvas id="summaryPieChart"></canvas>
+      </div>
+    </section>
+
+    <section class="extras">
+      <h2>Amortization</h2>
+      <p class="section-description">The chart below shows the month-by-month breakdown of your EMI payments. Each bar represents one month's payment, with principal (blue) and interest (red) components stacked together. Use your mouse wheel to zoom in/out and drag to pan across the timeline.</p>
+      <div class="charts-container">
+        <div class="chart-wrapper">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button id="downloadPdfBtn" class="action-btn">📥 Download PDF</button>
+        <button id="downloadCsvBtn" class="action-btn">📊 Download CSV</button>
+        <button id="shareBtn" class="action-btn">🔗 Share Link</button>
+      </div>
+
+      <h3>Amortization Schedule</h3>
+      <p class="section-description">The table below shows a detailed month-by-month breakdown of your loan payments. It displays the EMI date, payment amount, principal paid, interest paid, and remaining balance for each month.</p>
+      <div class="table-wrap">
+        <table id="amortTable">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Date</th>
+              <th>EMI</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">© <span id="year"></span> EMI Calculator</div>
+      <div class="footer-links">
+        <a href="src/privacy.html">Privacy</a>
+        <span>·</span>
+        <a href="src/terms.html">Terms</a>
+        <span>·</span>
+        <a href="src/how-to.html">How to Use</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

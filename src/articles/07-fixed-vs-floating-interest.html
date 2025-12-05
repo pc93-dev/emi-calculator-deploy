@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fixed vs Floating Interest Rate - EMI Calculator</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">EMI Calculator</a>
+      <button id="hamburgerBtn" class="hamburger" aria-label="Toggle menu">☰</button>
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="../../index.html" id="nav-home">Home</a>
+        <div class="nav-dropdown">
+          <a href="../../index.html" id="nav-calculator" class="nav-toggle">Calculator ▾</a>
+          <div class="dropdown-menu" id="calculatorDropdown" aria-hidden="true">
+            <button class="dropdown-item" data-loan="home">Home Loan</button>
+            <button class="dropdown-item" data-loan="personal">Personal Loan</button>
+            <button class="dropdown-item" data-loan="car">Car Loan</button>
+          </div>
+        </div>
+        <a href="../how-to.html">How to Use</a>
+        <a href="index.html">Articles</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="blog-article">
+      <h1>Fixed vs Floating Interest Rate: Which is Better for You?</h1>
+      <div class="article-meta">Published on December 5, 2025 | By EMI Calculator</div>
+
+      <p>One of the most important decisions when taking a loan is choosing between fixed and floating interest rates. Each has advantages and disadvantages.</p>
+
+      <h2>Fixed Interest Rate</h2>
+      <p>With fixed interest rates, your interest rate remains constant throughout the loan tenure, regardless of market conditions.</p>
+      <ul>
+        <li><strong>Advantages:</strong> EMI remains unchanged, predictable budgeting, no risk if rates increase</li>
+        <li><strong>Disadvantages:</strong> Usually higher than floating rates initially, no benefit if market rates fall</li>
+        <li><strong>Best For:</strong> Risk-averse borrowers, those on fixed income</li>
+      </ul>
+
+      <h2>Floating Interest Rate</h2>
+      <p>With floating rates, interest adjusts periodically based on market conditions (usually linked to RBI's repo rate).</p>
+      <ul>
+        <li><strong>Advantages:</strong> Lower initial rates, benefit if rates decrease, flexibility</li>
+        <li><strong>Disadvantages:</strong> EMI can increase unpredictably, budgeting becomes uncertain, interest rate risk</li>
+        <li><strong>Best For:</strong> Those expecting rate decreases, flexible income earners</li>
+      </ul>
+
+      <h2>Comparison Table</h2>
+      <table class="simple-table">
+        <tr>
+          <th>Feature</th>
+          <th>Fixed Rate</th>
+          <th>Floating Rate</th>
+        </tr>
+        <tr>
+          <td>Initial Rate</td>
+          <td>Higher</td>
+          <td>Lower</td>
+        </tr>
+        <tr>
+          <td>Stability</td>
+          <td>Stable</td>
+          <td>Variable</td>
+        </tr>
+        <tr>
+          <td>Rising Rate Risk</td>
+          <td>Protected</td>
+          <td>Exposed</td>
+        </tr>
+        <tr>
+          <td>Rate Fall Benefit</td>
+          <td>No Benefit</td>
+          <td>Yes, reduces EMI</td>
+        </tr>
+      </table>
+
+      <h2>How to Decide?</h2>
+      <p>Consider these factors:</p>
+      <ul>
+        <li><strong>Interest Rate Trend:</strong> If rates are low, consider fixed; if high, consider floating</li>
+        <li><strong>Risk Appetite:</strong> Conservative? Choose fixed. Comfortable with uncertainty? Floating</li>
+        <li><strong>Income Stability:</strong> Fixed income needs fixed rates; variable income can handle floating</li>
+        <li><strong>Loan Duration:</strong> Longer loans benefit more from fixed rates</li>
+        <li><strong>Market Outlook:</strong> Follow RBI's stance on future rate movements</li>
+      </ul>
+
+      <div class="article-footer">
+        <a href="index.html" class="back-link">← Back to Articles</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">© <span id="year"></span> EMI Calculator</div>
+      <div class="footer-links">
+        <a href="../privacy.html">Privacy</a>
+        <span>·</span>
+        <a href="../terms.html">Terms</a>
+        <span>·</span>
+        <a href="../how-to.html">How to Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>
